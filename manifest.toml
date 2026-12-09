@@ -55,11 +55,11 @@ ram.runtime = "150M"
 
         [resources.sources.main]
         url = "https://github.com/bologna17/agesci_tool_bilancio_mcp_server/archive/refs/tags/v0.1.0.tar.gz"
-        sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+        sha256 = "1d037e1d72dca79ec7a3b5d068a8aad81041c52e9db6393eb72828aa58b8be03"
 
         [resources.sources.libreria]
         url = "https://github.com/bologna17/agesci_tool_bilancio_pyhelper/archive/refs/tags/v0.2.0.tar.gz"
-        sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+        sha256 = "1bd7e485cd0cc872645654e44de7dbcefdbd17f3e3a10ed9aedd1dde1ae7c2bd"
 
     [resources.system_user]
 
