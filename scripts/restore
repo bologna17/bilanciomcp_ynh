@@ -1,0 +1,23 @@
+#!/bin/bash
+
+source ../settings/scripts/_common.sh
+source /usr/share/yunohost/helpers
+
+ynh_script_progression "Ripristino dei file..."
+ynh_restore "$install_dir"
+ynh_restore "$data_dir"
+_permessi
+
+ynh_script_progression "Ripristino della configurazione di sistema..."
+ynh_restore "/etc/nginx/conf.d/$domain.d/$app.conf"
+ynh_restore "/etc/systemd/system/$app.service"
+systemctl enable "$app.service" --quiet
+yunohost service add "$app" --description="Server MCP per AGESCI Tool Bilancio" --log="$log_file"
+ynh_restore "/etc/logrotate.d/$app"
+ynh_restore "/var/log/$app/"
+
+ynh_script_progression "Avvio del servizio..."
+_avvia
+ynh_systemctl --service=nginx --action=reload
+
+ynh_script_progression "Ripristino di $app completato"

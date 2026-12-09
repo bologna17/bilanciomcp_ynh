@@ -1,0 +1,82 @@
+#:schema https://raw.githubusercontent.com/YunoHost/apps/main/schemas/manifest.v2.schema.json
+
+packaging_format = 2
+
+id = "bilanciomcp"
+name = "Tool Bilancio MCP"
+description.en = "Connect an AI assistant to AGESCI Tool Bilancio, with a personal login for each user"
+description.it = "Collega un assistente IA ad AGESCI Tool Bilancio, con accesso personale per ogni utente"
+
+version = "0.1.0~ynh1"
+
+maintainers = ["bologna17"]
+
+[upstream]
+license = "?"
+code = "https://github.com/bologna17/agesci_tool_bilancio_mcp_server"
+
+[integration]
+yunohost = ">= 12.0.0"
+helpers_version = "2.1"
+architectures = "all"
+multi_instance = false
+ldap = "not_relevant"
+sso = "not_relevant"
+disk = "200M"
+ram.build = "300M"
+ram.runtime = "150M"
+
+[install]
+    [install.domain]
+    # Il servizio occupa la radice del dominio: OAuth richiede /.well-known/... nella radice
+    type = "domain"
+    help.en = "Use a dedicated domain or subdomain (e.g. bilancio.example.org): the service takes the whole domain."
+    help.it = "Usa un dominio o sottodominio dedicato (per esempio bilancio.esempio.it): il servizio occupa tutto il dominio."
+
+    [install.gestore]
+    ask.en = "Who runs this service (shown on the login page)"
+    ask.it = "Chi gestisce il servizio (compare nella pagina di accesso)"
+    type = "string"
+    example = "AGESCI Zona di Esempio"
+    pattern.regexp = '^[^"\\$`<>]{2,100}$'
+    pattern.error = "Da 2 a 100 caratteri, senza virgolette, \\, $, ` e < >"
+
+    [install.contatto]
+    ask.en = "Contact for users, e.g. an email address (shown on the login page)"
+    ask.it = "Contatto per gli utenti, per esempio un indirizzo email (compare nella pagina di accesso)"
+    type = "string"
+    optional = true
+    example = "tesoreria@esempio.it"
+    pattern.regexp = '^[^"\\$`<>]{0,100}$'
+    pattern.error = "Al massimo 100 caratteri, senza virgolette, \\, $, ` e < >"
+
+[resources]
+    [resources.sources]
+
+        [resources.sources.main]
+        url = "https://github.com/bologna17/agesci_tool_bilancio_mcp_server/archive/refs/tags/v0.1.0.tar.gz"
+        sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+
+        [resources.sources.libreria]
+        url = "https://github.com/bologna17/agesci_tool_bilancio_pyhelper/archive/refs/tags/v0.2.0.tar.gz"
+        sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+
+    [resources.system_user]
+
+    [resources.install_dir]
+
+    [resources.data_dir]
+
+    [resources.permissions]
+    # Deve restare pubblico: i client IA non passano dal login unico di YunoHost,
+    # la protezione è l'OAuth del server
+    main.url = "/"
+    main.allowed = "visitors"
+    main.protected = true
+    main.auth_header = false
+
+    [resources.ports]
+    main.default = 8095
+
+    [resources.apt]
+    packages = "python3-venv"

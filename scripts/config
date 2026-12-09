@@ -1,0 +1,13 @@
+#!/bin/bash
+
+source _common.sh
+source /usr/share/yunohost/helpers
+
+# Dopo aver salvato le impostazioni rigenera il file letto dal servizio;
+# il riavvio lo fa YunoHost (services nel config_panel.toml)
+ynh_app_config_apply() {
+    _ynh_app_config_apply
+    _scrivi_configurazione
+}
+
+ynh_app_config_run "$1"

@@ -1,0 +1,17 @@
+#!/bin/bash
+
+source ../settings/scripts/_common.sh
+source /usr/share/yunohost/helpers
+
+ynh_print_info "Elenco dei file da salvare..."
+
+ynh_backup "$install_dir"
+# Client OAuth registrati (nessuna credenziale né token)
+ynh_backup "$data_dir"
+
+ynh_backup "/etc/nginx/conf.d/$domain.d/$app.conf"
+ynh_backup "/etc/systemd/system/$app.service"
+ynh_backup "/etc/logrotate.d/$app"
+ynh_backup "/var/log/$app/"
+
+ynh_print_info "Backup di $app preparato"

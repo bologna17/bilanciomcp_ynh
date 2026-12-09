@@ -1,0 +1,44 @@
+[Unit]
+Description=Server MCP per AGESCI Tool Bilancio
+After=network.target
+
+[Service]
+Type=simple
+User=__APP__
+Group=__APP__
+WorkingDirectory=__DATA_DIR__/
+EnvironmentFile=__INSTALL_DIR__/bilanciomcp.env
+ExecStart=__INSTALL_DIR__/venv/bin/bilancio-mcp http
+Restart=on-failure
+RestartSec=5
+StandardOutput=append:/var/log/__APP__/__APP__.log
+StandardError=inherit
+
+# Isolamento: il servizio può scrivere solo nella sua cartella dati
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=__DATA_DIR__
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+DevicePolicy=closed
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectKernelLogs=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+CapabilityBoundingSet=
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

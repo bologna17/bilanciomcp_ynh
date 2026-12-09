@@ -1,0 +1,17 @@
+#!/bin/bash
+
+source _common.sh
+source /usr/share/yunohost/helpers
+
+ynh_script_progression "Installazione del server e delle dipendenze Python..."
+_installa_server
+
+ynh_script_progression "Configurazione..."
+_scrivi_configurazione
+_permessi
+_configura_sistema
+
+ynh_script_progression "Avvio del servizio..."
+_avvia
+
+ynh_script_progression "Installazione di $app completata"

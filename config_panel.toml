@@ -1,0 +1,27 @@
+#:schema https://raw.githubusercontent.com/YunoHost/apps/main/schemas/config_panel.v1.schema.json
+
+version = "1.0"
+
+[main]
+name.en = "Settings"
+name.it = "Impostazioni"
+services = ["__APP__"]
+
+    [main.pagina]
+    name.en = "Login page"
+    name.it = "Pagina di accesso"
+
+        [main.pagina.gestore]
+        ask.en = "Who runs this service"
+        ask.it = "Chi gestisce il servizio"
+        type = "string"
+        pattern.regexp = '^[^"\\$`<>]{2,100}$'
+        pattern.error = "Da 2 a 100 caratteri, senza virgolette, \\, $, ` e < >"
+
+        [main.pagina.contatto]
+        ask.en = "Contact for users"
+        ask.it = "Contatto per gli utenti"
+        type = "string"
+        optional = true
+        pattern.regexp = '^[^"\\$`<>]{0,100}$'
+        pattern.error = "Al massimo 100 caratteri, senza virgolette, \\, $, ` e < >"
