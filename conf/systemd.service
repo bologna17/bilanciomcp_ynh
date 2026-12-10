@@ -11,6 +11,8 @@ EnvironmentFile=__INSTALL_DIR__/bilanciomcp.env
 ExecStart=__INSTALL_DIR__/venv/bin/bilancio-mcp http
 Restart=on-failure
 RestartSec=5
+# In caso di crash la memoria (con le sessioni degli utenti) non va mai scritta su disco
+LimitCORE=0
 StandardOutput=append:/var/log/__APP__/__APP__.log
 StandardError=inherit
 
