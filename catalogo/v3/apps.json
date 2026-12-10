@@ -1,0 +1,56 @@
+{
+ "antifeatures": [],
+ "apps": {
+  "bilanciomcp": {
+   "added_in_catalog": 1796892799,
+   "antifeatures": [],
+   "category": "productivity_and_management",
+   "featured": false,
+   "git": {
+    "branch": "main",
+    "revision": "29802b0d1d5c1d99f7e1a8f030e0ea3568efbdca",
+    "url": "https://github.com/bologna17/bilanciomcp_ynh"
+   },
+   "high_quality": false,
+   "id": "bilanciomcp",
+   "lastUpdate": 1796893021,
+   "level": 6,
+   "logo_hash": "8c6163db1e6dd13a6b50d18d3ca3d0eec4c60cac040dc94c29156cccda8dd467",
+   "maintained": true,
+   "manifest": {
+    "description": {
+     "en": "Connect an AI assistant to AGESCI Tool Bilancio, with a personal login for each user",
+     "it": "Collega un assistente IA ad AGESCI Tool Bilancio, con accesso personale per ogni utente"
+    },
+    "id": "bilanciomcp",
+    "integration": {
+     "architectures": "all",
+     "disk": "200M",
+     "helpers_version": "2.1",
+     "ldap": "not_relevant",
+     "multi_instance": false,
+     "ram": {
+      "build": "300M",
+      "runtime": "150M"
+     },
+     "sso": "not_relevant",
+     "yunohost": ">= 12.0.0"
+    },
+    "maintainers": [
+     "bologna17"
+    ],
+    "name": "Tool Bilancio MCP",
+    "packaging_format": 2,
+    "upstream": {
+     "code": "https://github.com/bologna17/agesci_tool_bilancio_mcp_server",
+     "license": "?"
+    },
+    "version": "0.2.0~ynh2"
+   },
+   "potential_alternative_to": [],
+   "state": "working",
+   "subtags": []
+  }
+ },
+ "categories": []
+}
