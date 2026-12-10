@@ -2,6 +2,10 @@
 
 Nome del gestore e contatto mostrati nella pagina di accesso si cambiano da Applicazioni → Tool Bilancio MCP → Impostazioni.
 
+## Aggiornamenti
+
+Se il catalogo di questa app è configurato (vedi il README del pacchetto), le nuove versioni compaiono qui con il pulsante "Aggiorna". Altrimenti l'aggiornamento si fa da riga di comando con `sudo yunohost app upgrade __APP__ -u https://github.com/bologna17/bilanciomcp_ynh`. In entrambi i casi YunoHost fa prima un backup e torna alla versione precedente se qualcosa va storto. Dopo l'aggiornamento gli utenti devono rifare l'accesso dall'assistente.
+
 ## Riavvii
 
 Le sessioni sono tenute solo in memoria: dopo un riavvio, un aggiornamento o un ripristino gli utenti devono rifare l'accesso dall'assistente.
