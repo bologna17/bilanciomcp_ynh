@@ -38,7 +38,9 @@ def git(*argomenti: str) -> str:
 
 
 def main():
-    modifiche = [r for r in git('status', '--porcelain').splitlines() if not r[3:].startswith('catalogo/')]
+    stato = subprocess.run(['git', '-C', str(RADICE), 'status', '--porcelain'], check=True,
+                           capture_output=True, text=True).stdout
+    modifiche = [r for r in stato.splitlines() if not r[3:].startswith('catalogo/')]
     if modifiche:
         sys.exit('Ci sono modifiche non committate al pacchetto:\n' + '\n'.join(modifiche)
                  + '\nFai prima il commit: il catalogo deve puntare a un commit che le contiene.')
@@ -79,8 +81,16 @@ def main():
         'added_in_catalog': voce_precedente.get('added_in_catalog', data_commit),
         'lastUpdate': data_commit,
     }
+    # Indice delle vulnerabilità: YunoHost lo legge nella diagnosi (alle 7 e alle 19) e, per le
+    # versioni installate più vecchie di fixed_in_version, segnala il problema nella webadmin e
+    # per email agli amministratori. Le voci si aggiungono a mano in apps.json, per esempio:
+    #   {"date": "2027-01-15", "title": "...", "more_infos": ["https://..."],
+    #    "fixed_in_version": "0.2.1~ynh1", "level": "danger"}   (oppure "warning")
+    # Lo script le conserva. Senza indice YunoHost avvisa che il catalogo ne è privo.
+    sicurezza = precedente.get('security') or {}
+    sicurezza = {'version': 1, 'apps': sicurezza.get('apps', {}), 'system': sicurezza.get('system', {})}
     # Categorie e antifeature restano vuote: YunoHost le unisce a quelle del catalogo ufficiale
-    catalogo = {'apps': {manifest['id']: voce}, 'categories': [], 'antifeatures': []}
+    catalogo = {'apps': {manifest['id']: voce}, 'categories': [], 'antifeatures': [], 'security': sicurezza}
     file_catalogo.write_text(json.dumps(catalogo, indent=1, sort_keys=True, ensure_ascii=False) + '\n')
     print(f'Catalogo aggiornato: {manifest["id"]} {manifest["version"]} al commit {revisione[:7]}')
 

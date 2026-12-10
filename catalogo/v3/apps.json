@@ -8,7 +8,7 @@
    "featured": false,
    "git": {
     "branch": "main",
-    "revision": "29802b0d1d5c1d99f7e1a8f030e0ea3568efbdca",
+    "revision": "8c189b852e73a129ada99df572bc2db433d799b3",
     "url": "https://github.com/bologna17/bilanciomcp_ynh"
    },
    "high_quality": false,
@@ -52,5 +52,10 @@
    "subtags": []
   }
  },
- "categories": []
+ "categories": [],
+ "security": {
+  "apps": {},
+  "system": {},
+  "version": 1
+ }
 }
