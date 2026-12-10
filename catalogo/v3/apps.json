@@ -8,12 +8,12 @@
    "featured": false,
    "git": {
     "branch": "main",
-    "revision": "dd990f931d62ef4531ada5c750de80c4af4b303f",
+    "revision": "d2adc5bd544d3d1eff188e67b319800e79b0d95d",
     "url": "https://github.com/bologna17/bilanciomcp_ynh"
    },
    "high_quality": false,
    "id": "bilanciomcp",
-   "lastUpdate": 1796898645,
+   "lastUpdate": 1796913809,
    "level": 6,
    "logo_hash": "8c6163db1e6dd13a6b50d18d3ca3d0eec4c60cac040dc94c29156cccda8dd467",
    "maintained": true,
@@ -45,7 +45,7 @@
      "code": "https://github.com/bologna17/agesci_tool_bilancio_mcp_server",
      "license": "?"
     },
-    "version": "0.3.0~ynh1"
+    "version": "0.3.1~ynh1"
    },
    "potential_alternative_to": [],
    "state": "working",
