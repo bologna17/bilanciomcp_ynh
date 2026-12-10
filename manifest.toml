@@ -7,7 +7,7 @@ name = "Tool Bilancio MCP"
 description.en = "Connect an AI assistant to AGESCI Tool Bilancio, with a personal login for each user"
 description.it = "Collega un assistente IA ad AGESCI Tool Bilancio, con accesso personale per ogni utente"
 
-version = "0.3.0~ynh1"
+version = "0.3.1~ynh1"
 
 maintainers = ["bologna17"]
 
@@ -54,12 +54,12 @@ ram.runtime = "150M"
     [resources.sources]
 
         [resources.sources.main]
-        url = "https://github.com/bologna17/agesci_tool_bilancio_mcp_server/archive/refs/tags/v0.3.0.tar.gz"
-        sha256 = "930157430201e90871a970b99162113149aa387107d1ed1a2d522891e0924f5c"
+        url = "https://github.com/bologna17/agesci_tool_bilancio_mcp_server/archive/refs/tags/v0.3.1.tar.gz"
+        sha256 = "45c9946bdfce80bf1d7714f1921b91d459050a8fa637c6243f1f12a4b354250f"
 
         [resources.sources.libreria]
-        url = "https://github.com/bologna17/agesci_tool_bilancio_pyhelper/archive/refs/tags/v0.4.0.tar.gz"
-        sha256 = "4fc0ff91a5fd212b2ffd15411302adf5a068c3e00ef85f4dcf57dbe1e7c27d24"
+        url = "https://github.com/bologna17/agesci_tool_bilancio_pyhelper/archive/refs/tags/v0.4.1.tar.gz"
+        sha256 = "847c95a4009513796ae8fe4d77ee26ad85cebb0d16eb8b3019d14a6ae742e078"
 
     [resources.system_user]
 
