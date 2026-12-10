@@ -2,7 +2,7 @@
 
 Pacchetto YunoHost del [server MCP per AGESCI Tool Bilancio](https://github.com/bologna17/agesci_tool_bilancio_mcp_server).
 
-Permette a un assistente IA (per esempio Claude o Le Chat) di consultare il bilancio e inserire, modificare ed eliminare voci su AGESCI Tool Bilancio. Ogni utente accede con le proprie credenziali, che non vengono salvate.
+Permette a un assistente IA (per esempio Claude o Le Chat) di consultare il bilancio e di gestire voci, categorie, conti e giroconti su AGESCI Tool Bilancio, anche importando estratti conto. Ogni utente accede con le proprie credenziali, che non vengono salvate.
 
 ## Installazione
 
